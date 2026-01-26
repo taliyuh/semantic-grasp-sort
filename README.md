@@ -1,0 +1,41 @@
+# Robotic System For Grasping and Sorting Objects of Given Shape
+
+The following repository is based on the [Robot40Human repository](https://bitbucket.org/robot40proj/robot40human_ws/src/humble/). 
+
+The following folders were created by the thesis authors:
+- `src/robot40_sam`
+- `src/robot40_icp`
+- `src/robot40_right_ur5_moveit_config/scripts/pick_and_place`
+- `src/robot40_description`
+- `.devcontainer`
+
+The content of the following folders was modified by the authors:
+- `src/robot40_simulation` - updated launch file, added map file
+- `src/robot40_description` - added object meshes
+
+## Usage
+
+In order to run the system:
+
+1. Launch the Orbbec camera via SSH.
+
+2. Connect to the robot and launch `move_group`:
+
+3. Run the segmentation node:
+    ```bash
+    ros2 launch robot40_sam sam.launch.py
+    ```
+
+4. Run the ICP node:
+    ```bash
+    ros2 run robot40_icp c_node
+    ```
+    *Alternatively, use the launch file to run both nodes:*
+    ```bash
+    ros2 launch robot40_icp detect_objects.launch.py
+    ```
+
+5. Run the sorting script:
+    ```bash
+    python3 src/robot40_right_ur5_moveit_config/scripts/pick_and_place/pick_and_place_tf.py
+    ```
