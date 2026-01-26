@@ -6,7 +6,6 @@ The following folders were created by the thesis authors:
 - `src/robot40_sam`
 - `src/robot40_icp`
 - `src/robot40_right_ur5_moveit_config/scripts/pick_and_place`
-- `src/robot40_description`
 - `.devcontainer`
 
 The content of the following folders was modified by the authors:
