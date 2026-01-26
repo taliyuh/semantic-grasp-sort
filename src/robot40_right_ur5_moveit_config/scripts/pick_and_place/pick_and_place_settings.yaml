@@ -1,0 +1,58 @@
+# Pick and Place Configuration
+pick_and_place_node:
+  ros__parameters:
+    # Planning configuration
+    planning_frame: "base_link"
+    move_group_name: "right_arm"
+    ee_link_name: "right_arm_tool0"
+    planning_timeout: 30.0
+    
+    # Gripper settings
+    gripper_topic: "/gripper_controller/commands"
+    gripper_open_position: -0.6
+    gripper_close_position: 0.15   # Tighter grip (narrower by ~1cm)
+    
+    # Motion parameters
+    approach_distance: 0.12      # Lowered for better IK at these positions
+    lift_height: 0.20            # Lift high to clear box
+    grasp_to_tool_offset_z: 0.12 # Lowered to 12cm above table - closer grasp
+    max_velocity_scaling: 0.2    # Slower for safety
+    max_acceleration_scaling: 0.2
+    cartesian_max_step: 0.01
+    
+    # Joint configuration
+    joint_names: [
+      "right_arm_shoulder_pan_joint",
+      "right_arm_shoulder_lift_joint",
+      "right_arm_elbow_joint",
+      "right_arm_wrist_1_joint",
+      "right_arm_wrist_2_joint",
+      "right_arm_wrist_3_joint"
+    ]
+    
+    # Observation pose (degrees) - robot looks at the table
+    observation_position_degrees: [197.0, -210.0, -30.0, -30.0, -40.0, 166.0]
+    controller_name: "scaled_joint_trajectory_controller"
+    
+    # Hole positions calculated from box layout (shifted -0.1m in Y for reachability)
+    # box_1 at (0.6, -0.335), box_2 at (0.6, -0.2)  
+    hole_positions:
+      heart: [0.7, -0.22, 0.89]
+      cube: [0.6, -0.22, 0.89]
+      star: [0.7, -0.12, 0.89]
+      cylinder: [0.6, -0.12, 0.89]
+    
+    # Target specific object (empty = process all detected objects)
+    target_object: ""
+    
+    # Manual mode - use hardcoded positions instead of SAM detection
+    # Set to true to bypass detection and test with known object positions
+    manual_mode: false
+    
+    # Object positions in base_link frame (from Gazebo: world Z - 0.05)
+    # Exact coordinates from Gazebo model inspector
+    object_positions:
+      star: [0.60, 0.10, 0.725]
+      heart: [0.70, 0.15, 0.725]
+      cylinder: [0.60, 0.20, 0.725]
+      cube: [0.72, 0.20, 0.725]

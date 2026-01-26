@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ROS 2
+build/
+install/
+log/
+*.log
+
+# Colcon
+COLCON_IGNORE
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
