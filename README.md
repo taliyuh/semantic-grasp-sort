@@ -1,6 +1,7 @@
 # Robotic System For Grasping and Sorting Objects of Given Shape
 
-The following repository is based on the [Robot40Human repository](https://bitbucket.org/robot40proj/robot40human_ws/src/humble/). 
+The project was an engineering thesis topic, created by Bartłomiej Hryniewski and Kamila Kiełb. The work is available on [Google Drive](https://drive.google.com/file/d/1-g2KR2vEGqs08c-eGh18Ury6Ij95Afkh/view?usp=sharing).
+The following repository is based on the [Robot40](https://bitbucket.org/robot40proj/robot40human_ws/src/humble/) repository, created by researches and students from Poznan University of Technology. 
 
 The following folders were created by the thesis authors:
 - `src/robot40_sam`
