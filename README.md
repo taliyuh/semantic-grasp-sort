@@ -13,6 +13,9 @@ The content of the following folders was modified by the authors:
 - `src/robot40_simulation` - updated launch file, added map file
 - `src/robot40_description` - added object meshes
 
+The block diagram of the complete pipeline is as follows:
+![Block Diagram of Perception](resources/diagram.png)
+
 ## Usage
 
 In order to run the system:
@@ -39,3 +42,20 @@ In order to run the system:
     ```bash
     python3 src/robot40_right_ur5_moveit_config/scripts/pick_and_place/pick_and_place_tf.py
     ```
+Robot (UR5 arm + RG6 gripper) what we worked on:
+
+![Robot](resources/robot.jpeg)
+
+Results of segmentation:
+![Segmentation results](resources/segmentation_results.png)
+
+Results of pose refinement:
+a) Pointcloud from camera feed
+b) Detected objects in RVIz
+c) both combined
+
+![Pose refinement](resources/detection_results.png)
+
+Example move sequence:
+
+![Move sequence](resources/sequence.png)
