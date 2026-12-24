@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="65 of 80 objects sorted end to end on the real robot; 0 images of training data: the shapes are named in a sentence; 95 % segmentation success on the real robot; 6D pose for every object, from one RGB-D image">
+<defs><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#a3acb9"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#4285ff"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#e5484d"/></marker><marker id="n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#1fa27a"/></marker></defs>
+<rect width="1200" height="150" rx="16" fill="#12151b"/>
+<text x="150.0" y="70.0" font-size="40" fill="#f2f4f7" text-anchor="middle" font-weight="700" >65 of 80</text>
+<text x="150.0" y="100.0" font-size="16" fill="#a3acb9" text-anchor="middle" >objects sorted end to end</text>
+<text x="150.0" y="121.0" font-size="16" fill="#a3acb9" text-anchor="middle" >on the real robot</text>
+<text x="450.0" y="70.0" font-size="40" fill="#f2f4f7" text-anchor="middle" font-weight="700" >0 images</text>
+<text x="450.0" y="100.0" font-size="16" fill="#a3acb9" text-anchor="middle" >of training data: the shapes</text>
+<text x="450.0" y="121.0" font-size="16" fill="#a3acb9" text-anchor="middle" >are named in a sentence</text>
+<path d="M300 34V116" stroke="#3a424f" stroke-width="1.5"/>
+<text x="750.0" y="70.0" font-size="40" fill="#f2f4f7" text-anchor="middle" font-weight="700" >95 %</text>
+<text x="750.0" y="100.0" font-size="16" fill="#a3acb9" text-anchor="middle" >segmentation success</text>
+<text x="750.0" y="121.0" font-size="16" fill="#a3acb9" text-anchor="middle" >on the real robot</text>
+<path d="M600 34V116" stroke="#3a424f" stroke-width="1.5"/>
+<text x="1050.0" y="70.0" font-size="40" fill="#f2f4f7" text-anchor="middle" font-weight="700" >6D</text>
+<text x="1050.0" y="100.0" font-size="16" fill="#a3acb9" text-anchor="middle" >pose for every object,</text>
+<text x="1050.0" y="121.0" font-size="16" fill="#a3acb9" text-anchor="middle" >from one RGB-D image</text>
+<path d="M900 34V116" stroke="#3a424f" stroke-width="1.5"/>
+</svg>

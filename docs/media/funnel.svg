@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Real robot: of 80 objects, 76 segmented, 72 with a correct pose, 65 sorted. Simulation: 80, 73, 71, 69.">
+<defs><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#a3acb9"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#4285ff"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#e5484d"/></marker><marker id="n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#1fa27a"/></marker></defs>
+<rect width="1200" height="390" rx="16" fill="#12151b"/>
+<text x="40.0" y="46.0" font-size="20" fill="#f2f4f7" text-anchor="start" font-weight="700" >Where do objects get lost?</text>
+<text x="40.0" y="70.0" font-size="14" fill="#a3acb9" text-anchor="start" >20 trials with 4 objects each</text>
+<rect x="860.0" y="35.0" width="12.0" height="12.0" rx="3" fill="#3b7cf0" />
+<text x="880.0" y="46.0" font-size="15" fill="#a3acb9" text-anchor="start" >real robot</text>
+<rect x="976.0" y="35.0" width="12.0" height="12.0" rx="3" fill="#d9772b" />
+<text x="996.0" y="46.0" font-size="15" fill="#a3acb9" text-anchor="start" >simulation</text>
+<text x="230.0" y="118.0" font-size="17" fill="#f2f4f7" text-anchor="end" font-weight="700" >Attempted</text>
+<text x="230.0" y="138.0" font-size="13" fill="#a3acb9" text-anchor="end" ></text>
+<path d="M250.0 100.0h846.0a4 4 0 0 1 4 4v12.0a4 4 0 0 1 -4 4h-846.0z" fill="#3b7cf0"/>
+<text x="1112.0" y="116.0" font-size="16" fill="#f2f4f7" text-anchor="start" font-weight="700" >80</text>
+<path d="M250.0 124.0h846.0a4 4 0 0 1 4 4v12.0a4 4 0 0 1 -4 4h-846.0z" fill="#d9772b"/>
+<text x="1112.0" y="140.0" font-size="16" fill="#f2f4f7" text-anchor="start" font-weight="700" >80</text>
+<text x="230.0" y="190.0" font-size="17" fill="#f2f4f7" text-anchor="end" font-weight="700" >Segmented</text>
+<text x="230.0" y="210.0" font-size="13" fill="#a3acb9" text-anchor="end" >GroundingDINO + SAM</text>
+<path d="M250.0 172.0h803.5a4 4 0 0 1 4 4v12.0a4 4 0 0 1 -4 4h-803.5z" fill="#3b7cf0"/>
+<text x="1069.5" y="188.0" font-size="16" fill="#f2f4f7" text-anchor="start" font-weight="700" >76</text>
+<path d="M250.0 196.0h771.6a4 4 0 0 1 4 4v12.0a4 4 0 0 1 -4 4h-771.6z" fill="#d9772b"/>
+<text x="1037.6" y="212.0" font-size="16" fill="#f2f4f7" text-anchor="start" font-weight="700" >73</text>
+<text x="230.0" y="262.0" font-size="17" fill="#f2f4f7" text-anchor="end" font-weight="700" >Pose found</text>
+<text x="230.0" y="282.0" font-size="13" fill="#a3acb9" text-anchor="end" >ICP</text>
+<path d="M250.0 244.0h761.0a4 4 0 0 1 4 4v12.0a4 4 0 0 1 -4 4h-761.0z" fill="#3b7cf0"/>
+<text x="1027.0" y="260.0" font-size="16" fill="#f2f4f7" text-anchor="start" font-weight="700" >72</text>
+<path d="M250.0 268.0h750.4a4 4 0 0 1 4 4v12.0a4 4 0 0 1 -4 4h-750.4z" fill="#d9772b"/>
+<text x="1016.4" y="284.0" font-size="16" fill="#f2f4f7" text-anchor="start" font-weight="700" >71</text>
+<text x="230.0" y="334.0" font-size="17" fill="#f2f4f7" text-anchor="end" font-weight="700" >Sorted</text>
+<text x="230.0" y="354.0" font-size="13" fill="#a3acb9" text-anchor="end" >MoveIt</text>
+<path d="M250.0 316.0h686.6a4 4 0 0 1 4 4v12.0a4 4 0 0 1 -4 4h-686.6z" fill="#3b7cf0"/>
+<text x="952.6" y="332.0" font-size="16" fill="#f2f4f7" text-anchor="start" font-weight="700" >65</text>
+<path d="M250.0 340.0h729.1a4 4 0 0 1 4 4v12.0a4 4 0 0 1 -4 4h-729.1z" fill="#d9772b"/>
+<text x="995.1" y="356.0" font-size="16" fill="#f2f4f7" text-anchor="start" font-weight="700" >69</text>
+</svg>

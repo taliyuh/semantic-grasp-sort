@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="A sentence and a camera image go to GroundingDINO, which draws boxes, and SAM, which cuts out masks. The mask picks points from the depth cloud, ICP aligns a CAD model to them, and MoveIt picks the object up and drops it into the matching hole.">
+<defs><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#a3acb9"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#4285ff"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#e5484d"/></marker><marker id="n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#1fa27a"/></marker></defs>
+<rect width="1200" height="400" rx="16" fill="#12151b"/>
+<rect x="30" y="40" width="230" height="70" rx="12" fill="#1d222b" stroke="#3a424f" stroke-width="1.5"/>
+<text x="145.0" y="71.5" font-size="19" fill="#f2f4f7" text-anchor="middle" font-weight="700" >A sentence</text>
+<text x="145.0" y="93.5" font-size="15" fill="#a3acb9" text-anchor="middle" >“white star, white heart, …”</text>
+<rect x="30" y="130" width="230" height="70" rx="12" fill="#1d222b" stroke="#3a424f" stroke-width="1.5"/>
+<text x="145.0" y="161.5" font-size="19" fill="#f2f4f7" text-anchor="middle" font-weight="700" >Camera image</text>
+<text x="145.0" y="183.5" font-size="15" fill="#a3acb9" text-anchor="middle" >Orbbec on the wrist</text>
+<path d="M260 75H286V120H316" fill="none" stroke="#a3acb9" stroke-width="2.2" marker-end="url(#g)"/>
+<path d="M260 165H286V120H316" fill="none" stroke="#a3acb9" stroke-width="2.2" marker-end="url(#g)"/>
+<rect x="320" y="62" width="250" height="116" rx="12" fill="#18305c" stroke="#4285ff" stroke-width="2"/>
+<text x="445.0" y="90.0" font-size="13" fill="#9cc0ff" text-anchor="middle" font-weight="700" >GROUNDINGDINO</text>
+<text x="445.0" y="116.0" font-size="19" fill="#f2f4f7" text-anchor="middle" font-weight="700" >What is where?</text>
+<text x="445.0" y="138.0" font-size="15" fill="#cfdcf5" text-anchor="middle" >a box and a score</text>
+<text x="445.0" y="159.0" font-size="15" fill="#cfdcf5" text-anchor="middle" >for each phrase</text>
+<path d="M570 120H626" fill="none" stroke="#4285ff" stroke-width="2.2" marker-end="url(#b)"/>
+<rect x="630" y="62" width="250" height="116" rx="12" fill="#18305c" stroke="#4285ff" stroke-width="2"/>
+<text x="755.0" y="90.0" font-size="13" fill="#9cc0ff" text-anchor="middle" font-weight="700" >SAM</text>
+<text x="755.0" y="116.0" font-size="19" fill="#f2f4f7" text-anchor="middle" font-weight="700" >Exactly which pixels?</text>
+<text x="755.0" y="138.0" font-size="15" fill="#cfdcf5" text-anchor="middle" >a mask of the top face</text>
+<text x="755.0" y="159.0" font-size="15" fill="#cfdcf5" text-anchor="middle" >and its angle</text>
+<path d="M880 120H1035V236" fill="none" stroke="#4285ff" stroke-width="2.2" marker-end="url(#b)"/>
+<rect x="30" y="240" width="230" height="110" rx="12" fill="#1d222b" stroke="#3a424f" stroke-width="1.5"/>
+<text x="145.0" y="265.0" font-size="13" fill="#a3acb9" text-anchor="middle" font-weight="700" >DEPTH</text>
+<text x="145.0" y="291.0" font-size="19" fill="#f2f4f7" text-anchor="middle" font-weight="700" >Point cloud</text>
+<text x="145.0" y="313.0" font-size="15" fill="#a3acb9" text-anchor="middle" >+ CAD model of</text>
+<text x="145.0" y="334.0" font-size="15" fill="#a3acb9" text-anchor="middle" >each shape</text>
+<path d="M260 330H290V378H1035V354" fill="none" stroke="#a3acb9" stroke-width="2.2" marker-end="url(#g)"/>
+<rect x="900" y="240" width="270" height="110" rx="12" fill="#1d222b" stroke="#3a424f" stroke-width="1.5"/>
+<text x="1035.0" y="265.0" font-size="13" fill="#a3acb9" text-anchor="middle" font-weight="700" >ICP, PCL IN C++</text>
+<text x="1035.0" y="291.0" font-size="19" fill="#f2f4f7" text-anchor="middle" font-weight="700" >The exact pose</text>
+<text x="1035.0" y="313.0" font-size="15" fill="#a3acb9" text-anchor="middle" >CAD model aligned to the</text>
+<text x="1035.0" y="334.0" font-size="15" fill="#a3acb9" text-anchor="middle" >points under the mask</text>
+<path d="M900 295H844" fill="none" stroke="#a3acb9" stroke-width="2.2" marker-end="url(#g)"/>
+<rect x="570" y="240" width="270" height="110" rx="12" fill="#1d222b" stroke="#3a424f" stroke-width="1.5"/>
+<text x="705.0" y="265.0" font-size="13" fill="#a3acb9" text-anchor="middle" font-weight="700" >TF + MOVEIT</text>
+<text x="705.0" y="291.0" font-size="19" fill="#f2f4f7" text-anchor="middle" font-weight="700" >Pick</text>
+<text x="705.0" y="313.0" font-size="15" fill="#a3acb9" text-anchor="middle" >from above, turn the wrist</text>
+<text x="705.0" y="334.0" font-size="15" fill="#a3acb9" text-anchor="middle" >to fit the hole</text>
+<path d="M570 295H514" fill="none" stroke="#a3acb9" stroke-width="2.2" marker-end="url(#g)"/>
+<rect x="320" y="240" width="190" height="110" rx="12" fill="#133329" stroke="#1fa27a" stroke-width="2"/>
+<text x="415.0" y="265.0" font-size="13" fill="#7fdcbc" text-anchor="middle" font-weight="700" >BOX</text>
+<text x="415.0" y="291.0" font-size="19" fill="#f2f4f7" text-anchor="middle" font-weight="700" >Place</text>
+<text x="415.0" y="313.0" font-size="15" fill="#cdeee2" text-anchor="middle" >the hole of</text>
+<text x="415.0" y="334.0" font-size="15" fill="#cdeee2" text-anchor="middle" >the same shape</text>
+</svg>
