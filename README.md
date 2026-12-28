@@ -4,77 +4,83 @@
 
 **Name the objects. The robot finds them, grasps them and drops each one through the hole of its shape.**
 
-[![Middleware](https://img.shields.io/badge/ROS_2-Humble-22314E)](https://docs.ros.org/en/humble/)
-[![Detection](https://img.shields.io/badge/GroundingDINO-open_vocabulary-8A63D2)](https://github.com/IDEA-Research/GroundingDINO)
-[![Segmentation](https://img.shields.io/badge/Segment_Anything-ViT--B-1F6FEB)](https://github.com/facebookresearch/segment-anything)
-[![Pose](https://img.shields.io/badge/PCL-ICP_in_C++-00599C)](https://pointclouds.org/)
-[![Thesis](https://img.shields.io/badge/Thesis-PDF-D9772B)](https://drive.google.com/file/d/1-g2KR2vEGqs08c-eGh18Ury6Ij95Afkh/view?usp=sharing)
+[![ROS 2 Humble](https://img.shields.io/badge/ROS_2-Humble-80515c?style=flat-square&labelColor=1f2328)](https://docs.ros.org/en/humble/)
+[![GroundingDINO open vocabulary](https://img.shields.io/badge/GroundingDINO-open_vocabulary-80515c?style=flat-square&labelColor=1f2328)](https://github.com/IDEA-Research/GroundingDINO)
+[![Segment Anything ViT-B](https://img.shields.io/badge/Segment_Anything-ViT--B-80515c?style=flat-square&labelColor=1f2328)](https://github.com/facebookresearch/segment-anything)
+[![PCL ICP in C++](https://img.shields.io/badge/PCL-ICP_in_C%2B%2B-80515c?style=flat-square&labelColor=1f2328)](https://pointclouds.org/)
+[![Thesis PDF](https://img.shields.io/badge/Thesis-PDF-80515c?style=flat-square&labelColor=1f2328)](https://drive.google.com/file/d/1-g2KR2vEGqs08c-eGh18Ury6Ij95Afkh/view?usp=sharing)
 
-<img src="docs/media/hero.webp" width="100%" alt="A UR5 arm picks up a cube, a cylinder, a heart and a star one after another and places each into the matching hole of a wooden box">
+[How it works](#how-it-works) · [Results](#results) · [Limits](#limits) · [Quick start](#quick-start)
+
+</div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/hero-dark.webp">
+  <img src="docs/media/hero-light.webp" width="100%" alt="A UR5 arm picks up a cube, a cylinder, a heart and a star one after another and places each into the matching hole of a wooden box, while a diagram shows which step is running">
+</picture>
+
+<div align="center">
 
 *One run on the real robot, in fifteen photos. [Watch the video](https://drive.google.com/file/d/1lchcGoLG_MkdSDwfpWdgDptCE-CSb-gN/view).*
 
 </div>
 
-The children's toy with the shape-sorting box, solved by a UR5. The vision models were **never trained on these objects**:
+The shape-sorting box is a toy for small children. Here a UR5 solves it. The vision models were **never trained on these objects**:
 what to look for is a sentence, *“white star, white heart, yellow circle, white cube”*.
-
-<img src="docs/media/numbers.svg" width="100%" alt="65 of 80 objects sorted end to end on the real robot; 0 images of training data: the shapes are named in a sentence; 95 % segmentation success on the real robot; 6D pose for every object, from one RGB-D image">
-
-<div align="center">
-
-[How it works](#how-it-works) · [Does it work?](#does-it-work) · [Limits](#limits) · [Quick start](#quick-start)
-
-</div>
 
 ---
 
 ## How it works
 
-<img src="docs/media/how-it-works.svg" width="100%" alt="A sentence and a camera image go to GroundingDINO, which draws boxes, and SAM, which cuts out masks. The mask picks points from the depth cloud, ICP aligns a CAD model to them, and MoveIt picks the object up and drops it into the matching hole.">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/system-dark.svg">
+  <img src="docs/media/system-light.svg" width="100%" alt="Block diagram. A sentence and the colour image go to GroundingDINO, which finds boxes; Segment Anything turns the boxes into masks. ICP fits a CAD model to the depth points under each mask and gives a pose. MoveIt picks the object up and drops it into its hole with the UR5.">
+</picture>
+
+The shaded parts are this repository. Words find the object, geometry finds its exact pose, and MoveIt plans arm motions that avoid self-collision.
+
+### What and where
 
 <table>
 <tr>
 <td width="50%"><img src="docs/media/perception.webp" width="100%" alt="The camera image turns into boxes, masks and scores for each object"></td>
-<td width="50%"><img src="docs/media/icp.jpg" width="100%" alt="Point cloud from the camera, estimated object poses, and both on top of each other"></td>
-</tr>
-<tr>
-<td><b>What and where</b><br>Boxes from GroundingDINO, masks from Segment Anything. The star's mask is incomplete; that will matter below.</td>
-<td><b>The exact pose</b><br>ICP moves a CAD model until it fits the measured points. The mask gives it a good first guess.</td>
-</tr>
-<tr>
-<td><img src="docs/media/wrist-turn.jpg" width="100%" alt="The gripper holding the star before and after turning the wrist"></td>
-<td><img src="docs/media/gazebo.jpg" width="100%" alt="The same task in the Gazebo simulator"></td>
-</tr>
-<tr>
-<td><b>Fitting the hole</b><br>The wrist turns the object until it lines up with the opening.</td>
-<td><b>Rehearsed in simulation</b><br>The same nodes run in Gazebo and on the real arm.</td>
+<td width="50%" valign="top"><b>1. Boxes</b><br>GroundingDINO finds each phrase of the sentence in the image.<br><br><b>2. Masks</b><br>Segment Anything cuts the object out of its box.<br><br><b>3. Scores</b><br>The mask of the star is incomplete. That will matter below.</td>
 </tr>
 </table>
 
-### Who decides what
+### The exact pose
 
-| Question | Answered by | Because |
-|---|---|---|
-| Where is the “white star”? | **GroundingDINO** | it understands words, so a new object is a new phrase |
-| Which pixels are the star? | **Segment Anything** | the pose needs a clean outline, not a box |
-| Where is it in space, and how is it turned? | **ICP** on the depth points | geometry is more exact than any guess from an image |
-| How to get there? | **MoveIt** | it finds joint motions that keep the arm from hitting itself |
+<img src="docs/media/icp.jpg" width="100%" alt="Point cloud from the camera, estimated object poses, and both on top of each other">
+
+ICP moves a CAD model until it fits the measured points. The mask gives it a good first guess.
+
+### Fitting the hole
+
+<table>
+<tr>
+<td width="50%"><img src="docs/media/wrist-turn.jpg" width="100%" alt="The gripper holding the star before and after turning the wrist"></td>
+<td width="50%"><img src="docs/media/gazebo.jpg" width="100%" alt="The same task in the Gazebo simulator"></td>
+</tr>
+<tr>
+<td>The wrist turns the object until it lines up with the opening.</td>
+<td>The same nodes run in Gazebo and on the real arm.</td>
+</tr>
+</table>
 
 ---
 
-## Does it work?
+## Results
 
 20 trials on the real robot and 20 in simulation, four objects each.
 
-<img src="docs/media/funnel.svg" width="100%" alt="Real robot: of 80 objects, 76 segmented, 72 with a correct pose, 65 sorted. Simulation: 80, 73, 71, 69.">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/results-dark.svg">
+  <img src="docs/media/results-light.svg" width="100%" alt="Left: of 80 objects on the real robot 76 were segmented, 72 got a correct pose and 65 were sorted; in simulation 80, 73, 71, 69. Right: sorted out of 20 by shape, real then simulation: circle 18 and 19, heart 18 and 16, square 18 and 18, star 11 and 16.">
+</picture>
 
-On the real robot **most losses happen in the last step**: the object is found, and slips or misses the hole. In simulation most are lost
-earlier: the models sometimes take one shape for another, for example a circle for a heart.
-
-<img src="docs/media/shapes.svg" width="100%" alt="Objects sorted out of 20 on the real robot: circle 18, heart 18, square 18, star 11. In simulation: 19, 16, 18, 16.">
-
-**The star is the hard one.** Its mask is often incomplete, so its pose is less exact, and its slanted sides slide when the gripper closes.
+- **On the real robot most losses happen in the last step.** The object is found, and slips or misses the hole.
+- **In simulation most are lost earlier.** The models sometimes take one shape for another, for example a circle for a heart.
+- **The star is the hard one.** Its pose is less exact, and its slanted sides slide when the gripper closes.
 
 <details>
 <summary><b>The numbers per step</b></summary>
@@ -82,12 +88,12 @@ earlier: the models sometimes take one shape for another, for example a circle f
 
 | | Real robot | Simulation |
 |---|---|---|
-| Segmentation | 95.0 % | 91.3 % |
-| Pose, if segmented | 94.7 % | 97.3 % |
-| Pick and place, if the pose was found | 90.3 % | 97.2 % |
+| Segmentation | 95.0% | 91.3% |
+| Pose, if segmented | 94.7% | 97.3% |
+| Pick and place, if the pose was found | 90.3% | 97.2% |
 | **Sorted, start to end** | **65 of 80** | **69 of 80** |
 
-The thesis also reports 88.8 % for both. That score gives a third of a point for every step passed, so it is higher than the share of objects that end up in the box.
+The thesis also reports 88.8% for both. That score gives a third of a point for every step passed, so it is higher than the share of objects that end up in the box.
 
 </details>
 
@@ -157,6 +163,6 @@ Built on Robot40, made by researchers and students of the same university.
 <div align="center">
 
 **More of my work**<br>
-[drone-control](https://github.com/taliyuh/drone-control) · [moveit-servo-pose-tracking](https://github.com/taliyuh/moveit-servo-pose-tracking) · [tiago-collision-prediction](https://github.com/taliyuh/tiago-collision-prediction) · [swarm-herding-drone](https://github.com/taliyuh/swarm-herding-drone) · [lol-match-predictor](https://github.com/taliyuh/lol-match-predictor) · [ecg-signal-analyser](https://github.com/taliyuh/ecg-signal-analyser)
+[drone-control](https://github.com/taliyuh/drone-control) · [precise-manipulation](https://github.com/taliyuh/precise-manipulation) · [moveit-servo-pose-tracking](https://github.com/taliyuh/moveit-servo-pose-tracking) · [tiago-collision-prediction](https://github.com/taliyuh/tiago-collision-prediction) · [swarm-herding-drone](https://github.com/taliyuh/swarm-herding-drone) · [lol-match-predictor](https://github.com/taliyuh/lol-match-predictor) · [ecg-signal-analyser](https://github.com/taliyuh/ecg-signal-analyser)
 
 </div>
