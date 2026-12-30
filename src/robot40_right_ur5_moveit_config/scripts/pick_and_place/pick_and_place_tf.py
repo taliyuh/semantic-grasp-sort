@@ -142,7 +142,7 @@ class PickAndPlaceNode(Node):
             'cylinder': 0.0,  # Default
         }
         
-        # Per-object calibration offsets (meters) - tune based on experimental measurements
+        # Per-object calibration offsets (metres) - tune based on experimental measurements
         # Each object may have different detection errors due to mesh/shape differences
         # Offset = real_position - icp_position
         self.calibration_offsets = {
@@ -297,12 +297,12 @@ class PickAndPlaceNode(Node):
             self.get_logger().info(f"[SYMMETRY] {obj_type}: infinite symmetry, no rotation needed")
             return 0.0
         
-        # Normalize detected yaw to [0, 2π)
+        # Normalise detected yaw to [0, 2π)
         detected_norm = detected_yaw % (2 * math.pi)
         if detected_norm < 0:
             detected_norm += 2 * math.pi
         
-        # Normalize hole yaw to [0, 2π)
+        # Normalise hole yaw to [0, 2π)
         hole_norm = hole_yaw % (2 * math.pi)
         if hole_norm < 0:
             hole_norm += 2 * math.pi
@@ -318,7 +318,7 @@ class PickAndPlaceNode(Node):
             
             # Compute shortest angular difference to hole
             diff = hole_norm - equivalent_yaw
-            # Normalize to [-π, π]
+            # Normalise to [-π, π]
             while diff > math.pi:
                 diff -= 2 * math.pi
             while diff < -math.pi:
@@ -364,7 +364,7 @@ class PickAndPlaceNode(Node):
             self.get_logger().info(f"[GRASP] {obj_type}: infinite symmetry, grasp_yaw={math.degrees(detected_yaw):.1f}°")
             return detected_yaw
         
-        # Normalize detected yaw to [0, 2π)
+        # Normalise detected yaw to [0, 2π)
         detected_norm = detected_yaw % (2 * math.pi)
         if detected_norm < 0:
             detected_norm += 2 * math.pi
@@ -432,7 +432,7 @@ class PickAndPlaceNode(Node):
             
             pose_in_base = do_transform_pose_stamped(pose_to_transform, transform)
             
-            # Override Z to block center height (table at 0.775 + half of 7cm block = 0.81)
+            # Override Z to block centre height (table at 0.775 + half of 7cm block = 0.81)
             pose_in_base.pose.position.z = 0.890  # Lowered 0.5cm (was 0.895)
             
             # Apply per-object calibration offset to correct systematic detection errors
@@ -590,7 +590,7 @@ class PickAndPlaceNode(Node):
         """Control gripper using either topic (sim) or service (real hardware).
         
         Args:
-            pos: Normalized position -0.6 (open) to 0.0 (closed)
+            pos: Normalised position -0.6 (open) to 0.0 (closed)
                  For service: converted to mm (160 open to 0 closed)
         """
         if self.gripper_client is not None:
@@ -626,7 +626,7 @@ class PickAndPlaceNode(Node):
         time.sleep(wait_time)
 
     def move_cartesian_lift(self, lift_height: float = 0.05):
-        """Lift straight up by lift_height meters using Cartesian path."""
+        """Lift straight up by lift_height metres using Cartesian path."""
         if not self.current_joint_state:
             self.get_logger().warn("No joint state for Cartesian lift")
             return False
@@ -754,8 +754,8 @@ class PickAndPlaceNode(Node):
         self.get_logger().info("Moving to Observation (RViz Pose)...")
         self.move_to_joint_positions(self.observation_rad)
         
-        # Wait for TF and detection to stabilize after reaching observation pose
-        self.get_logger().info("Waiting for detection to stabilize (6s)...")
+        # Wait for TF and detection to stabilise after reaching observation pose
+        self.get_logger().info("Waiting for detection to stabilise (6s)...")
         time.sleep(6.0)
 
         # Determine which objects to process
@@ -777,8 +777,8 @@ class PickAndPlaceNode(Node):
             # self.detected_objects.clear()
             # self.detected_orientations.clear()
             
-            # Wait for new detections to stabilize
-            self.get_logger().info(f"Waiting for {obj_target} detection to stabilize (10s)...")
+            # Wait for new detections to stabilise
+            self.get_logger().info(f"Waiting for {obj_target} detection to stabilise (10s)...")
             time.sleep(10.0)
             
             target_pose = None

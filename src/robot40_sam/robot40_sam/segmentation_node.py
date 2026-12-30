@@ -86,7 +86,7 @@ class SegmentationNode(Node):
             while time.time() - start_time < timeout:
                 # check if process is still alive
                 if self.sam_process.poll() is not None:
-                    raise RuntimeError("Subprocess died during initialization")
+                    raise RuntimeError("Subprocess died during initialisation")
                 
                 # try to read with short timeout
                 ready = select.select([self.sam_process.stdout], [], [], 1.0)
@@ -99,13 +99,13 @@ class SegmentationNode(Node):
                                 self.get_logger().info("GroundingDINO + SAM 2.1 subprocess ready!")
                                 break
                             else:
-                                raise RuntimeError(f"Models failed to initialize: {ready_data}")
+                                raise RuntimeError(f"Models failed to initialise: {ready_data}")
                         except json.JSONDecodeError as e:
                             self.get_logger().error(f"JSON decode error: {e}, line: {ready_response}")
                             raise
             else:
                 # timeout reached
-                raise RuntimeError("Timeout waiting for model initialization")
+                raise RuntimeError("Timeout waiting for model initialisation")
                 
         except Exception as e:
             self.get_logger().error(f"Failed to start segmentation models: {e}")
@@ -226,7 +226,7 @@ class SegmentationNode(Node):
                             mask_bool = (mask_binary > 0)
                             roi = viz_image[mask_bool]
                             color_layer = np.full_like(roi, color)
-                            viz_image[mask_bool] = cv2.addWeighted(roi, 0.4, color_layer, 0.6, 0) # 60% color opacity
+                            viz_image[mask_bool] = cv2.addWeighted(roi, 0.4, color_layer, 0.6, 0) # 60% colour opacity
 
                         else:
                             self.get_logger().info(f"[MISS] '{prompt}'")
@@ -235,7 +235,7 @@ class SegmentationNode(Node):
                     self.get_logger().error(f"Req error '{prompt}': {e}")
 
 
-            # publish Visualization
+            # publish Visualisation
             viz_msg = self.bridge.cv2_to_imgmsg(viz_image, encoding="bgr8")
             viz_msg.header = msg.header
             self.viz_publisher.publish(viz_msg)

@@ -40,8 +40,8 @@ def find_mesh_directory():
 
 def stl_to_template(stl_path, num_points=100):
     """
-    Loads an STL, slices it at the center Z-height to get a 2D contour,
-    resamples it to a fixed number of points, and centers it.
+    Loads an STL, slices it at the centre Z-height to get a 2D contour,
+    resamples it to a fixed number of points, and centres it.
     """
     if not HAS_TRIMESH:
         print("Error: trimesh library is missing. Cannot process STL.")
@@ -51,7 +51,7 @@ def stl_to_template(stl_path, num_points=100):
         print(f"Processing {stl_path.name}...")
         mesh = trimesh.load(stl_path)
         
-        # 1. Slice the mesh through the center to handle concave shapes (Star, Heart)
+        # 1. Slice the mesh through the centre to handle concave shapes (Star, Heart)
         # We slice along the XY plane (normal=[0,0,1]) at the mesh centroid
         slice_3d = mesh.section(plane_origin=mesh.centroid, plane_normal=[0,0,1])
         
@@ -86,7 +86,7 @@ def stl_to_template(stl_path, num_points=100):
         new_y = np.interp(steps, cum_dist, points[:, 1])
         resampled_points = np.column_stack((new_x, new_y))
         
-        # 5. Center the template at (0,0)
+        # 5. Centre the template at (0,0)
         center_mass = np.mean(resampled_points, axis=0)
         centered_points = resampled_points - center_mass
         

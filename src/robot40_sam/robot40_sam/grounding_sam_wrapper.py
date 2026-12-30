@@ -30,10 +30,10 @@ from segment_anything import sam_model_registry, SamPredictor
 
 class GroundingSAMWrapper:
     def __init__(self):
-        """Initialize GroundingDINO and SAM 2.1 models."""
+        """Initialise GroundingDINO and SAM 2.1 models."""
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         
-        self.log(f"Initializing GroundingDINO + SAM 2.1 on device: {self.device}")
+        self.log(f"Initialising GroundingDINO + SAM 2.1 on device: {self.device}")
 
         import sys
         import os
@@ -86,7 +86,7 @@ class GroundingSAMWrapper:
             self.log("SAM loaded successfully")
             
         except Exception as e:
-            self.log(f"ERROR: Failed to initialize models: {e}")
+            self.log(f"ERROR: Failed to initialise models: {e}")
             self.log(traceback.format_exc())
             sys.stdout.close()
             sys.stdout = original_stdout
@@ -110,14 +110,14 @@ class GroundingSAMWrapper:
     
     def get_color_filter(self, prompt, hsv_image):
         """
-        Get appropriate color mask based on object prompt.
+        Get appropriate colour mask based on object prompt.
         
         Args:
             prompt (str): Object detection prompt (e.g., "yellow circle", "white cube")
-            hsv_image (np.ndarray): Image in HSV color space
+            hsv_image (np.ndarray): Image in HSV colour space
         
         Returns:
-            np.ndarray: Binary mask of pixels matching the expected top face color
+            np.ndarray: Binary mask of pixels matching the expected top face colour
         """
         prompt_lower = prompt.lower()
         
@@ -235,11 +235,11 @@ class GroundingSAMWrapper:
                 largest_contour = max(contours, key=cv2.contourArea)
                 combined_mask = np.zeros_like(filtered_mask)
                 cv2.drawContours(combined_mask, [largest_contour], -1, 255, -1)
-                self.log(f"Color filtering applied: {len(contours)} contours found, kept largest")
+                self.log(f"Colour filtering applied: {len(contours)} contours found, kept largest")
             else:
                 # else retuen empty mask
                 combined_mask = np.zeros_like(filtered_mask)
-                self.log(f"WARNING: No pixels matching expected top face color for '{prompt}'")
+                self.log(f"WARNING: No pixels matching expected top face colour for '{prompt}'")
             
             # convert mask to base64
             mask_pil = Image.fromarray(combined_mask, mode='L')
